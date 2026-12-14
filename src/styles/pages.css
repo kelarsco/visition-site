@@ -219,13 +219,12 @@ a.card:hover .media__ico{transform:translateY(-50%) scale(1.07) rotate(-3deg)}
 /* Pixel-assemble icon for image placeholders */
 .px{position:absolute;right:7%;top:50%;width:42%;aspect-ratio:1;max-width:150px;transform:translateY(-50%);color:var(--tc);transition:transform .8s var(--ease)}
 .dark .px{color:var(--t1)}
-.px i{position:absolute;inset:0;opacity:0;animation:pxform 6.5s cubic-bezier(.2,.8,.2,1) infinite}
+.px i{position:absolute;inset:0;opacity:0}
+.px--go i{animation:pxform 1.1s cubic-bezier(.2,.8,.2,1) both}
 .px svg{width:100%;height:100%;display:block}
 @keyframes pxform{
   0%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.5)}
-  22%{opacity:.75;transform:none}
-  80%{opacity:.75;transform:none}
-  96%,100%{opacity:0;transform:translate(calc(var(--dx)*-.5),calc(var(--dy)*-1)) scale(.6)}
+  100%{opacity:.8;transform:none}
 }
 a.card:hover .px{transform:translateY(-50%) scale(1.07)}
-@media(prefers-reduced-motion:reduce){.px i{animation:none;opacity:.6}}
+@media(prefers-reduced-motion:reduce){.px i,.px--go i{animation:none;opacity:.7}}

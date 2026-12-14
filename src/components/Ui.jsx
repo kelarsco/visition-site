@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement } from "react";
+import { Children, cloneElement, isValidElement, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "./Icons.jsx";
 import { IMAGES } from "../data/images.js";
@@ -59,11 +59,21 @@ const COLS = 6, ROWS = 8;
 const TILES = Array.from({ length: COLS * ROWS }, (_, i) => {
   const r = Math.floor(i / COLS), c = i % COLS;
   const h = (i * 2654435761) % 1000 / 1000; // stable pseudo-random per tile
-  return { r, c, dx: Math.round((h - 0.5) * 70), dy: 30 + Math.round(((h * 7) % 1) * 50), del: (ROWS - 1 - r) * 90 + Math.round(h * 160) };
+  return { r, c, dx: Math.round((h - 0.5) * 70), dy: 30 + Math.round(((h * 7) % 1) * 50), del: (ROWS - 1 - r) * 45 + Math.round(h * 80) };
 });
 function PixelIcon({ name }) {
+  const ref = useRef(null);
+  const [on, setOn] = useState(false);
+  // Plays when this card scrolls into view; resets when it leaves so it replays on return
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) { setOn(true); return; }
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { threshold: 0.5 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <span className="px" aria-hidden="true">
+    <span ref={ref} className={`px ${on ? "px--go" : ""}`} aria-hidden="true">
       {TILES.map((t, i) => (
         <i key={i} style={{ clipPath: `inset(${(t.r / ROWS) * 100}% ${(1 - (t.c + 1) / COLS) * 100}% ${(1 - (t.r + 1) / ROWS) * 100}% ${(t.c / COLS) * 100}%)`, "--dx": `${t.dx}px`, "--dy": `${t.dy}px`, animationDelay: `${t.del}ms` }}>
           <Icon name={name} size={120} stroke={1.1} />
