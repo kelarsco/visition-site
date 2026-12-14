@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Icon, AGENT_ICON, SOLUTION_ICON } from "./Icons.jsx";
+import { Media } from "./Ui.jsx";
+import { agentBySlug } from "../data/agents.js";
 
 /* ---------- Hero: live agent console (sample data) ---------- */
 export function HeroConsole() {
@@ -146,13 +149,37 @@ export function ArchitectFlow() {
   );
 }
 
+/* Small coloured tile with an icon, used in worker chips */
+export const IconTile = ({ name, tint = 0, size = 14 }) => <span className={`itile tint${tint % 6}`}><Icon name={name} size={size} stroke={2} /></span>;
+
 export function AgentCard({ a, i = 0 }) {
   return (
     <Link to={`/agents/${a.slug}`} className="card acard" data-reveal style={{ "--d": `${(i % 3) * 70}ms` }}>
-      <div className="acard__top"><span className="acard__av">{a.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span><span className="tag tag--mint">Agent</span></div>
-      <h3>{a.name}</h3>
-      <p>{a.role}</p>
-      <span className="textlink">View profile →</span>
+      <Media name={`agent-${a.slug}`} label={a.name} icon={AGENT_ICON[a.slug]} tint={i + 1} ratio="16/8" />
+      <div className="acard__body">
+        <div className="acard__row"><span className={`ictile tint${(i + 1) % 6}`}><Icon name={AGENT_ICON[a.slug]} size={20} /></span><span className="tag tag--mint">Agent</span></div>
+        <h3>{a.name}</h3>
+        <p>{a.role}</p>
+        <span className="textlink">View profile →</span>
+      </div>
+    </Link>
+  );
+}
+
+export function SolutionCard({ s, i = 0, num }) {
+  return (
+    <Link to={`/solutions/${s.slug}`} className="card sc" data-reveal style={{ "--d": `${(i % 3) * 70}ms` }}>
+      <Media name={`solution-${s.slug}`} label={s.name} icon={SOLUTION_ICON[s.slug]} tint={i} />
+      <div className="sc__body">
+        <div className="sc__row"><span className={`ictile tint${i % 6}`}><Icon name={SOLUTION_ICON[s.slug]} size={22} /></span>{num && <span className="num">{num}</span>}</div>
+        <h3>{s.name}</h3>
+        <p>{s.tagline}</p>
+        <div className="sc__div" />
+        <small>Agents</small>
+        <ul className="wchips">
+          {s.agents.map((x, k) => { const ag = agentBySlug(x); return <li key={x}><IconTile name={AGENT_ICON[x]} tint={i + k} />{ag.name}</li>; })}
+        </ul>
+      </div>
     </Link>
   );
 }

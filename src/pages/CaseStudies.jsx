@@ -1,4 +1,4 @@
-import { CtaBand, Eyebrow, ImageSlot, MainCtas, PageHero, SectionHead, Ticks } from "../components/Ui.jsx";
+import { CtaBand, Eyebrow, ImageSlot, MainCtas, PageHero, SectionHead, Ticks, H2 } from "../components/Ui.jsx";
 
 export default function CaseStudies() {
   return (
@@ -27,7 +27,7 @@ export default function CaseStudies() {
 
       <section className="dark sec">
         <div className="wrap split">
-          <div data-reveal><Eyebrow>Our rule</Eyebrow><h2 className="h2">No invented numbers. <span className="hl">No made-up testimonials.</span></h2></div>
+          <div data-reveal><Eyebrow>Our rule</Eyebrow><H2>No invented numbers. <span className="hl">No made-up testimonials.</span></H2></div>
           <p className="lede" data-reveal>When a case study goes up here, the client has approved it and the metrics come from their own records. If you'd like to be one of the first, we'll scope a pilot around one bottleneck.</p>
         </div>
       </section>

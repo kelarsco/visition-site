@@ -1,4 +1,5 @@
 import { CtaBand, Eyebrow, MainCtas, PageHero, SectionHead } from "../components/Ui.jsx";
+import { Icon } from "../components/Icons.jsx";
 import { ArchitectFlow, WorkspaceMock } from "../components/Visuals.jsx";
 
 const MODULES = [
@@ -22,7 +23,7 @@ export default function Workspace() {
       <section className="light sec">
         <div className="wrap">
           <SectionHead eyebrow="Eight modules" title={<>Agents, Studio, SOPs <span className="dim">and Control.</span></>} />
-          <div className="grid g4">{MODULES.map(([t, d], i) => <article key={t} className="card" data-reveal style={{ "--d": `${(i % 4) * 60}ms` }}><span className="num">{String(i + 1).padStart(2, "0")}</span><h3 className="h3s">{t}</h3><p className="muted">{d}</p></article>)}</div>
+          <div className="grid g4">{MODULES.map(([t, d], i) => <article key={t} className="card" data-reveal style={{ "--d": `${(i % 4) * 60}ms` }}><div className="prob__top"><span className={`ictile tint${i % 6}`}><Icon name={["chart", "bot", "plug", "route", "file-text", "plug", "check", "chart"][i]} size={20} /></span><span className="num">{String(i + 1).padStart(2, "0")}</span></div><h3 className="h3s">{t}</h3><p className="muted">{d}</p></article>)}</div>
         </div>
       </section>
       <section className="light light--alt sec">

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { SOLUTIONS } from "../data/solutions.js";
 import { CONFIG } from "../config.js";
@@ -112,16 +112,21 @@ function Footer() {
 
 /* Scrolls to the top on page change and fades sections in as they scroll into view */
 function usePageEffects() {
-  const { pathname } = useLocation();
+  const { key } = useLocation();
+  // Jump to the top instantly (no smooth scrolling) before the new page paints
+  useLayoutEffect(() => {
+    const el = document.documentElement;
+    el.classList.add("js-reveal");
+    // behavior: "instant" overrides the CSS smooth-scroll so the new page simply starts at the top
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [key]);
   useEffect(() => {
-    window.scrollTo(0, 0);
-    document.documentElement.classList.add("js-reveal");
-    const els = document.querySelectorAll("[data-reveal]:not(.in)");
+    const els = document.querySelectorAll("[data-reveal]:not(.in), [data-split]:not(.in)");
     if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
-  }, [pathname]);
+  }, [key]);
 }
 
 export default function Layout() {

@@ -1,4 +1,6 @@
+import { Children, cloneElement, isValidElement } from "react";
 import { Link } from "react-router-dom";
+import { Icon } from "./Icons.jsx";
 import { IMAGES } from "../data/images.js";
 
 /* Resolves a /public path so it works at any route and in any base folder */
@@ -29,13 +31,49 @@ export function MainCtas({ start = "Get started", demo = "Book a demo", ghost = 
   );
 }
 
+
+/* ---- Headings that reveal word by word when they scroll into view ---- */
+function splitNode(node, ctr) {
+  if (typeof node === "string") {
+    return node.split(/(\s+)/).map((part) => {
+      if (part === "" || /^\s+$/.test(part)) return part;
+      const n = ctr.n++;
+      return <span className="w" key={"w" + n}><i style={{ "--wi": n }}>{part}</i></span>;
+    });
+  }
+  if (isValidElement(node)) {
+    if (node.props.children === undefined) return node;
+    return cloneElement(node, undefined, ...Children.toArray(node.props.children).map((c) => splitNode(c, ctr)));
+  }
+  return node;
+}
+export function Heading({ as: Tag = "h2", className = "", children, ...rest }) {
+  const ctr = { n: 0 };
+  return <Tag className={className} data-split {...rest}>{Children.toArray(children).map((c) => splitNode(c, ctr))}</Tag>;
+}
+export const H1 = ({ className = "", ...p }) => <Heading as="h1" className={`h1 ${className}`} {...p} />;
+export const H2 = ({ className = "", ...p }) => <Heading as="h2" className={`h2 ${className}`} {...p} />;
+
+/* Card media: your image if set, otherwise a soft gradient panel with a matching icon */
+export function Media({ name, label, icon = "bot", tint = 0, ratio = "16/10", className = "" }) {
+  const src = IMAGES[name];
+  const s = { "--ratio": ratio };
+  if (src) return <div className={`media ${className}`} style={s}><img src={src.startsWith("/") ? asset(src) : src} alt={label} loading="lazy" /></div>;
+  return (
+    <div className={`media media--empty tint${tint % 6} ${className}`} style={s} role="img" aria-label={`Image placeholder: ${label}`}>
+      <Icon name={icon} size={72} stroke={1} className="media__ico" />
+      <span className="media__tag">Image slot · {name}</span>
+    </div>
+  );
+}
+
 export const Eyebrow = ({ children }) => <span className="eyebrow">{children}</span>;
 
 export function SectionHead({ eyebrow, title, text, center, children }) {
   return (
-    <div className={`shead ${center ? "shead--center" : ""}`} data-reveal>
-      <div>{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}<h2 className="h2">{title}</h2></div>
-      {(text || children) && <div>{text && <p>{text}</p>}{children}</div>}
+    <div className={`shead ${center ? "shead--center" : ""}`}>
+      <div>{eyebrow && <div data-reveal><Eyebrow>{eyebrow}</Eyebrow></div>}<H2>{title}</H2></div>
+      {(text || children) && <div data-reveal style={{ "--d": "160ms" }}>{text && <p>{text}</p>}{children}</div>}
     </div>
   );
 }
@@ -64,11 +102,12 @@ export function Ticks({ items }) {
 export function CtaBand({ title, text, eyebrow = "Get started" }) {
   return (
     <section className="dark sec cta">
-      <div className="wrap cta__inner" data-reveal>
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="h2">{title || <>Name one bottleneck. <span className="hl">We'll build the agent around it.</span></>}</h2>
-        <p className="lede">{text || "Tell us where repetitive work piles up in your operation. We'll map the process, show you the agent we'd build, and where your team stays in control."}</p>
-        <MainCtas />
+      <div className="cta__orb" aria-hidden="true" />
+      <div className="wrap cta__inner">
+        <div data-reveal><Eyebrow>{eyebrow}</Eyebrow></div>
+        <H2>{title || <>Name one bottleneck. <span className="hl">We'll build the agent around it.</span></>}</H2>
+        <p className="lede" data-reveal style={{ "--d": "180ms" }}>{text || "Tell us where repetitive work piles up in your operation. We'll map the process, show you the agent we'd build, and where your team stays in control."}</p>
+        <div data-reveal style={{ "--d": "260ms" }}><MainCtas /></div>
       </div>
     </section>
   );
@@ -79,13 +118,13 @@ export function PageHero({ eyebrow, title, text, children, aside, theme = "dark"
   return (
     <section className={`${theme} phero`}>
       <div className={`wrap phero__inner ${aside ? "phero__inner--split" : ""}`}>
-        <div data-reveal>
-          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <h1 className="h1 phero__title">{title}</h1>
-          {text && <p className="lede">{text}</p>}
-          {children && <div className="phero__extra">{children}</div>}
+        <div>
+          {eyebrow && <div data-reveal><Eyebrow>{eyebrow}</Eyebrow></div>}
+          <H1 className="phero__title">{title}</H1>
+          {text && <p className="lede" data-reveal style={{ "--d": "200ms" }}>{text}</p>}
+          {children && <div className="phero__extra" data-reveal style={{ "--d": "300ms" }}>{children}</div>}
         </div>
-        {aside && <div data-reveal style={{ "--d": "120ms" }}>{aside}</div>}
+        {aside && <div data-reveal style={{ "--d": "180ms" }}>{aside}</div>}
       </div>
     </section>
   );

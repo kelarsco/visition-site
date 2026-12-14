@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { CtaBand, Eyebrow, MainCtas, PageHero, Ticks } from "../components/Ui.jsx";
+import { CtaBand, Eyebrow, MainCtas, PageHero, Ticks, H2 } from "../components/Ui.jsx";
 import { AGENTS, agentBySlug } from "../data/agents.js";
 import { solutionBySlug } from "../data/solutions.js";
 import NotFound from "./NotFound.jsx";
@@ -42,7 +42,7 @@ export default function AgentDetail() {
         <div className="wrap split split--top">
           <div data-reveal>
             <Eyebrow>SOP and instructions</Eyebrow>
-            <h2 className="h2" style={{ marginBottom: 28 }}>How it <span className="hl">does the job.</span></h2>
+            <H2 style={{ marginBottom: 28 }}>How it <span className="hl">does the job.</span></H2>
             <ol className="soplist">{a.sop.map((x, i) => <li key={x}><span>{String(i + 1).padStart(2, "0")}</span>{x}</li>)}</ol>
           </div>
           <div className="stack" data-reveal style={{ "--d": "100ms" }}>
@@ -57,7 +57,7 @@ export default function AgentDetail() {
         <div className="wrap split split--top">
           <div data-reveal>
             <Eyebrow>Activity history</Eyebrow>
-            <h2 className="h2">Every action, <span className="hl">on the record.</span></h2>
+            <H2>Every action, <span className="hl">on the record.</span></H2>
             <p className="lede" style={{ marginTop: 20 }}>Each agent keeps a complete activity log, so you can see what it did, when, and why.</p>
           </div>
           <div className="log" data-reveal style={{ "--d": "100ms" }}>

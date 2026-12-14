@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { Btn, CtaBand, Eyebrow, ImageSlot, MainCtas, PageHero, SectionHead } from "../components/Ui.jsx";
+import { Btn, CtaBand, Eyebrow, ImageSlot, MainCtas, PageHero, SectionHead, H2 } from "../components/Ui.jsx";
+import { Icon } from "../components/Icons.jsx";
 import { CONFIG } from "../config.js";
 
 const PRINCIPLES = [
@@ -21,7 +22,7 @@ export default function About() {
         <div className="wrap split split--top">
           <div data-reveal>
             <Eyebrow>Mission</Eyebrow>
-            <h2 className="h2">Let logistics teams focus on logistics.</h2>
+            <H2>Let logistics teams focus on logistics.</H2>
           </div>
           <div data-reveal style={{ "--d": "100ms" }}>
             <p className="bigtext">Logistics companies are not short of skilled people. They are short of time. We build AI agents that execute the repetitive work, such as documents, follow-ups, check calls and billing checks, so those people can run freight.</p>
@@ -33,7 +34,7 @@ export default function About() {
       <section className="dark sec">
         <div className="wrap">
           <SectionHead eyebrow="What we believe" title={<>Four principles <span className="hl">behind every build.</span></>} />
-          <div className="grid g4">{PRINCIPLES.map(([t, d], i) => <article key={t} className="card" data-reveal style={{ "--d": `${i * 60}ms` }}><span className="num num--accent">{String(i + 1).padStart(2, "0")}</span><h3 className="h3s">{t}</h3><p className="muted">{d}</p></article>)}</div>
+          <div className="grid g4">{PRINCIPLES.map(([t, d], i) => <article key={t} className="card" data-reveal style={{ "--d": `${i * 60}ms` }}><div className="prob__top"><span className={`ictile tint${i % 6}`}><Icon name={["search", "file-text", "layers", "users"][i]} size={20} /></span><span className="num num--accent">{String(i + 1).padStart(2, "0")}</span></div><h3 className="h3s">{t}</h3><p className="muted">{d}</p></article>)}</div>
         </div>
       </section>
 
@@ -49,7 +50,7 @@ export default function About() {
           <ImageSlot name="about-founder" label="Founder photo" ratio="4/5" alt="Ezekiel Edward, founder of Visition" className="img--portrait" />
           <div data-reveal>
             <Eyebrow>Founder</Eyebrow>
-            <h2 className="h2">Ezekiel Edward</h2>
+            <H2>Ezekiel Edward</H2>
             <p className="lede" style={{ margin: "20px 0 24px" }}>I lead every project and speak with clients directly, from the first operational assessment to the day an agent goes live. Our team handles the hands-on work, so you always know who is doing what.</p>
             <div className="actions"><Btn href={CONFIG.linkedin} variant="ghost" arrow>LinkedIn</Btn><Btn to="/contact?type=demo" variant="slate" arrow>Talk to us</Btn></div>
           </div>

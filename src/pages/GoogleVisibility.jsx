@@ -1,3 +1,4 @@
+import { Icon } from "../components/Icons.jsx";
 import { CtaBand, Eyebrow, ImageSlot, MainCtas, PageHero, SectionHead, Ticks } from "../components/Ui.jsx";
 
 const ITEMS = [
@@ -16,7 +17,7 @@ export default function GoogleVisibility() {
       <section className="light sec">
         <div className="wrap">
           <SectionHead eyebrow="What we do" title="Four ways we help." />
-          <div className="grid g2">{ITEMS.map(([t, d], i) => <article key={t} className="card" data-reveal style={{ "--d": `${(i % 2) * 70}ms` }}><span className="num">{String(i + 1).padStart(2, "0")}</span><h3 className="h3s">{t}</h3><p className="muted">{d}</p></article>)}</div>
+          <div className="grid g2">{ITEMS.map(([t, d], i) => <article key={t} className="card" data-reveal style={{ "--d": `${(i % 2) * 70}ms` }}><div className="prob__top"><span className={`ictile tint${i % 6}`}><Icon name={["shield", "map-pin", "message", "globe"][i]} size={20} /></span><span className="num">{String(i + 1).padStart(2, "0")}</span></div><h3 className="h3s">{t}</h3><p className="muted">{d}</p></article>)}</div>
           <p className="note" style={{ marginTop: 22 }}>Google decides what is reinstated, ranked or removed. We never promise a specific outcome or position.</p>
         </div>
       </section>
