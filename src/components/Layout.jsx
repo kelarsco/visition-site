@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { SOLUTIONS } from "../data/solutions.js";
 import { CONFIG } from "../config.js";
 import { Arrow, asset } from "./Ui.jsx";
+import { useApp } from "../lib/store.js";
 
 const COMPANY = [
   ["/about", "About", "Our team and methodology"],
@@ -35,6 +36,7 @@ function Nav() {
   const [open, setOpen] = useState(null);
   const last = useRef(0);
   const { pathname } = useLocation();
+  const { user } = useApp();
 
   useEffect(() => { setSheet(false); setOpen(null); }, [pathname]);
   useEffect(() => {
@@ -70,7 +72,7 @@ function Nav() {
         </nav>
         <div className="nav__right">
           <Link to="/contact?type=demo" className="nav__demo">Book a demo</Link>
-          <Link to="/contact?type=start" className="btn btn--mint btn--sm">Get started</Link>
+          {user ? <Link to="/app" className="btn btn--mint btn--sm">Dashboard</Link> : <><Link to="/login" className="nav__demo">Log in</Link><Link to="/signup" className="btn btn--mint btn--sm">Get started</Link></>}
           <button className="nav__toggle" aria-label={sheet ? "Close menu" : "Open menu"} aria-expanded={sheet} onClick={() => setSheet(!sheet)}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">{sheet ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}</svg>
           </button>
@@ -82,8 +84,9 @@ function Nav() {
         ))}
         <div className="nav__sheetcta">
           <Link to="/contact?type=demo" className="btn btn--ghost">Book a demo</Link>
-          <Link to="/contact?type=start" className="btn btn--mint">Get started</Link>
+          {user ? <Link to="/app" className="btn btn--mint">Dashboard</Link> : <Link to="/signup" className="btn btn--mint">Get started</Link>}
         </div>
+        {!user && <Link to="/login" className="nav__loginlink">Log in</Link>}
       </div>
     </header>
   );
@@ -97,7 +100,7 @@ function Footer() {
           <div className="footer__brand">
             <img src={asset("/assets/visition-logo.png")} alt="Visition" width="709" height="180" loading="lazy" />
             <p>AI agents built for the way logistics works. Your operations. Your SOPs. Your AI workforce.</p>
-            <div className="actions"><Link to="/contact?type=start" className="btn btn--mint btn--sm">Get started</Link><Link to="/contact?type=demo" className="btn btn--ghost btn--sm">Book a demo</Link></div>
+            <div className="actions"><Link to="/signup" className="btn btn--mint btn--sm">Get started</Link><Link to="/contact?type=demo" className="btn btn--ghost btn--sm">Book a demo</Link></div>
           </div>
           <div><h4>Solutions</h4>{SOLUTIONS.map((s) => <Link key={s.slug} to={`/solutions/${s.slug}`}>{s.name}</Link>)}</div>
           <div><h4>Product</h4><Link to="/agents">AI Agents</Link><Link to="/workflows">Workflows</Link><Link to="/integrations">Integrations</Link><Link to="/workspace">AI Workspace</Link></div>
@@ -111,7 +114,7 @@ function Footer() {
 }
 
 /* Scrolls to the top on page change and fades sections in as they scroll into view */
-function usePageEffects() {
+export function usePageEffects() {
   const { key } = useLocation();
   // Jump to the top instantly (no smooth scrolling) before the new page paints
   useLayoutEffect(() => {

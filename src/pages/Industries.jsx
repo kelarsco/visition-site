@@ -12,7 +12,7 @@ export default function Industries() {
       <PageHero eyebrow="Industries" title={<>Built for the businesses <span className="hl">that move freight.</span></>} text="Every segment runs on different paperwork and different handoffs. We build around yours." aside={<ImageSlot name="industries-hero" label="Logistics operations image" ratio="5/4" />}>
         <MainCtas />
       </PageHero>
-      <section className="light sec bridge-dark tint-mint">
+      <section className="light sec">
         <div className="wrap">
           <SectionHead eyebrow="Segments" title="Who we build for." />
           <div className="grid g3">

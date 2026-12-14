@@ -28,7 +28,7 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero eyebrow="Contact" title={demo ? <>Book a <span className="hl">demo.</span></> : <>Let's <span className="hl">get started.</span></>} text="Tell us where repetitive work piles up. We'll come back with the agent we'd build, and where your team stays in control." />
+      <PageHero eyebrow="Contact" title={demo ? <>Book a <span className="hl">demo.</span></> : <>Get in <span className="hl">touch.</span></>} text="Tell us where repetitive work piles up. We'll come back with the agent we'd build, and where your team stays in control." />
       <section className="light sec">
         <div className="wrap split split--top">
           <div data-reveal>

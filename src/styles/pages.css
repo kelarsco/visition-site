@@ -202,22 +202,16 @@ a.card:hover .media__ico{transform:translateY(-50%) scale(1.07) rotate(-3deg)}
 .acard--new{padding:28px;justify-content:flex-start}
 .acard--new .acard__top{margin-bottom:18px}
 
-/* --- Section blends and glows --- */
 .sec>.wrap,.sec--tight>.wrap{position:relative;z-index:1}
-.bridge-dark::before,.bridge-light::before{content:"";position:absolute;inset:0 0 auto 0;height:clamp(70px,8vw,110px);pointer-events:none;z-index:0}
-.bridge-dark::before{background:linear-gradient(180deg,var(--slate),rgba(31,43,48,0))}
-.bridge-light::before{background:linear-gradient(180deg,var(--cream),rgba(247,245,240,0))}
-.glow-a{background-image:radial-gradient(760px 440px at 92% 0%,rgba(168,255,217,.11),transparent 70%),radial-gradient(600px 400px at 0% 100%,rgba(247,245,240,.04),transparent 70%)}
-.glow-b{background-image:radial-gradient(820px 480px at 0% 100%,rgba(168,255,217,.10),transparent 70%),radial-gradient(600px 380px at 100% 10%,rgba(247,245,240,.05),transparent 70%)}
-.tint-mint{background-image:linear-gradient(180deg,rgba(168,255,217,0) 0%,rgba(168,255,217,.26) 100%)}
-.fade-cream{background-image:linear-gradient(180deg,rgba(168,255,217,.18) 0%,rgba(168,255,217,0) 55%)}
-.fade-cream-rev{background-image:linear-gradient(180deg,rgba(238,235,227,1) 0%,rgba(238,235,227,0) 45%)}
-.cta{overflow:hidden}
-.cta__orb{position:absolute;left:50%;bottom:-260px;width:min(1000px,120vw);height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(168,255,217,.30),transparent);filter:blur(12px);pointer-events:none}
-.phero.dark::after{content:"";position:absolute;inset:auto 0 0 0;height:120px;background:linear-gradient(180deg,rgba(31,43,48,0),rgba(31,43,48,.0));pointer-events:none}
 
 /* --- Process step cards with corner markers (Cargofy-style) --- */
 .steps5 li{position:relative;transition:transform .4s var(--ease),border-color .3s}
 .steps5 li:hover{transform:translateY(-3px);border-color:var(--line-2)}
 .steps5 li::before,.steps5 li::after{content:"";position:absolute;top:10px;width:6px;height:6px;background:#2FBF8F}
 .steps5 li::before{left:10px}.steps5 li::after{right:10px;background:var(--slate)}
+
+/* --- Card shadows --- */
+.light .card{box-shadow:0 1px 2px rgba(31,43,48,.06),0 16px 36px -20px rgba(31,43,48,.24)}
+.light a.card:hover{box-shadow:0 2px 4px rgba(31,43,48,.06),0 26px 48px -22px rgba(31,43,48,.32)}
+.dark .card{box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
+.dark a.card:hover{box-shadow:0 28px 54px -26px rgba(0,0,0,.7)}

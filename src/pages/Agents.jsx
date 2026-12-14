@@ -26,7 +26,7 @@ export default function Agents() {
         <div className="wrap">
           <SectionHead eyebrow="Profiles" title={<>Every agent is <span className="hl">documented.</span></>} text="Job description, inputs and outputs, SOP, connected tools, permissions, escalation rules and activity history." />
           <div className="grid g3">{AGENTS.map((a, i) => <AgentCard key={a.slug} a={a} i={i} />)}
-            <Link to="/contact?type=start" className="card acard acard--new" data-reveal>
+            <Link to="/signup" className="card acard acard--new" data-reveal>
               <div className="acard__top"><span className="acard__av">+</span></div>
               <h3>Need a different agent?</h3>
               <p>Describe the job. We'll design an agent around your SOP.</p>

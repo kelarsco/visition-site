@@ -5,6 +5,7 @@ import App from "./App.jsx";
 import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/pages.css";
+import "./styles/app.css";
 
 // Production uses real URLs (/solutions, /about ...). The preview build keeps routing in memory.
 const Router = import.meta.env.VITE_ROUTER === "memory" ? MemoryRouter : BrowserRouter;

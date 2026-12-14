@@ -9,7 +9,7 @@ export default function Solutions() {
         <MainCtas />
       </PageHero>
 
-      <section className="light sec bridge-dark tint-mint">
+      <section className="light sec">
         <div className="wrap">
           <SectionHead eyebrow="Six departments" title={<>Start with one bottleneck. <span className="dim">Expand from there.</span></>} text="Pick the department where repetitive work hurts most. Each solution has its own SOP, tools and approval points." />
           <div className="grid g3">{SOLUTIONS.map((s, i) => <SolutionCard key={s.slug} s={s} i={i} num={String(i + 1).padStart(2, "0")} />)}</div>

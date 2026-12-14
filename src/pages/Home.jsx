@@ -38,7 +38,7 @@ export default function Home() {
       </section>
 
       {/* 2. Operational problems */}
-      <section className="light sec bridge-dark">
+      <section className="light sec">
         <div className="wrap">
           <SectionHead eyebrow="The problem" title={<>Your team runs freight. <span className="dim">Not inboxes and spreadsheets.</span></>} text="Every logistics team carries the same hidden workload: repetitive tasks that must happen on every load, and that pull skilled people away from the work only they can do." />
           <div className="grid g3">
@@ -53,7 +53,7 @@ export default function Home() {
       </section>
 
       {/* 3. What we build */}
-      <section className="dark sec bridge-light glow-a">
+      <section className="dark sec">
         <div className="wrap">
           <SectionHead eyebrow="What we build" title={<>Digital workers with <span className="hl">one job each.</span></>} text="An agent is an individual worker assigned to a specific responsibility. It knows your SOP, uses only the tools you approve, and escalates when it should.">
             <Link to="/agents" className="textlink" style={{ marginTop: 18 }}>See all agents <Arrow size={14} /></Link>
@@ -65,7 +65,7 @@ export default function Home() {
       </section>
 
       {/* 4. Live workflow demonstration */}
-      <section className="dark dark--deep sec glow-b">
+      <section className="dark dark--deep sec">
         <div className="wrap">
           <SectionHead eyebrow="Live workflow" title={<>Watch an agent <span className="hl">run an SOP.</span></>} text="The missing-POD process, step by step: where the agent acts, where it decides, and where it hands over to your team. Click any step.">
             <Link to="/workflows" className="textlink" style={{ marginTop: 18 }}>How we design workflows <Arrow size={14} /></Link>
@@ -75,7 +75,7 @@ export default function Home() {
       </section>
 
       {/* 5. Solutions by department */}
-      <section className="light sec bridge-dark tint-mint">
+      <section className="light sec">
         <div className="wrap">
           <SectionHead eyebrow="Solutions by department" title={<>Organized around how <span className="hl">logistics</span> actually works.</>} text="Six operational departments, each with agents built for its daily work.">
             <Link to="/solutions" className="textlink" style={{ marginTop: 18 }}>All solutions <Arrow size={14} /></Link>
@@ -87,7 +87,7 @@ export default function Home() {
       </section>
 
       {/* 6. How Visition works */}
-      <section className="light light--alt sec fade-cream">
+      <section className="light light--alt sec">
         <div className="wrap">
           <SectionHead eyebrow="How Visition works" title={<>From your process <span className="dim">to a working agent.</span></>} text="We don't sell a generic bot. Every agent is designed around one company's operations, rules and approvals." />
           <ol className="steps5">
@@ -99,7 +99,7 @@ export default function Home() {
       </section>
 
       {/* 7. Existing systems */}
-      <section className="light sec fade-cream-rev">
+      <section className="light sec">
         <div className="wrap split">
           <div data-reveal>
             <Eyebrow>Existing systems</Eyebrow>
@@ -112,7 +112,7 @@ export default function Home() {
       </section>
 
       {/* 8. Case studies */}
-      <section className="dark sec bridge-light glow-b">
+      <section className="dark sec">
         <div className="wrap split split--wide">
           <ImageSlot name="home-product" label="Product or operations photo" ratio="4/3" />
           <div data-reveal>
@@ -135,7 +135,7 @@ export default function Home() {
       </section>
 
       {/* Collaborative future */}
-      <section className="dark dark--deep sec glow-a">
+      <section className="dark dark--deep sec">
         <div className="wrap split">
           <div data-reveal>
             <Eyebrow>Where this is going</Eyebrow>

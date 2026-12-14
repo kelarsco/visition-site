@@ -25,7 +25,7 @@ export function Btn({ to, href, variant = "mint", size, children, arrow, classNa
 export function MainCtas({ start = "Get started", demo = "Book a demo", ghost = true }) {
   return (
     <div className="actions">
-      <Btn to="/contact?type=start" arrow>{start}</Btn>
+      <Btn to="/signup" arrow>{start}</Btn>
       <Btn to="/contact?type=demo" variant={ghost ? "ghost" : "slate"}>{demo}</Btn>
     </div>
   );
@@ -102,7 +102,6 @@ export function Ticks({ items }) {
 export function CtaBand({ title, text, eyebrow = "Get started" }) {
   return (
     <section className="dark sec cta">
-      <div className="cta__orb" aria-hidden="true" />
       <div className="wrap cta__inner">
         <div data-reveal><Eyebrow>{eyebrow}</Eyebrow></div>
         <H2>{title || <>Name one bottleneck. <span className="hl">We'll build the agent around it.</span></>}</H2>
