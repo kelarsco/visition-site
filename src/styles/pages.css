@@ -98,7 +98,7 @@
 .legend{display:flex;flex-wrap:wrap;gap:20px;margin-top:22px;font-size:13px;color:var(--muted)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .lg{width:10px;height:10px;border-radius:50%;background:var(--faint)}.lg--a{background:var(--mint)}.lg--d{background:var(--cream)}.lg--h{background:var(--amber)}
-.sopdoc{background:#fff;border:1px solid var(--line-2);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 60px -40px rgba(31,43,48,.4)}
+.sopdoc{background:#fff;border:1px solid var(--line-2);border-radius:var(--r-lg);overflow:hidden}
 .sopdoc__h,.sopdoc__f{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 22px;background:var(--cream-2);font-size:13px}
 .sopdoc ol{padding:8px 22px}
 .sopdoc li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:2px}
@@ -132,7 +132,7 @@
 @media(max-width:860px){.intg__row{grid-template-columns:1fr}.stlegend{grid-template-columns:1fr 1fr}}
 
 /* ===== Contact form ===== */
-.form{display:grid;gap:16px;padding:clamp(22px,3vw,34px);border-radius:var(--r-lg);background:#fff;border:1px solid var(--line-2);box-shadow:0 30px 60px -40px rgba(31,43,48,.35)}
+.form{display:grid;gap:16px;padding:clamp(22px,3vw,34px);border-radius:var(--r-lg);background:#fff;border:1px solid var(--line-2)}
 .form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form label,.form legend{display:grid;gap:8px;font-size:13px;color:var(--muted)}
 .form fieldset{border:0;padding:0;margin:0}.form legend{margin-bottom:10px}
