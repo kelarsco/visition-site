@@ -54,6 +54,25 @@ export function Heading({ as: Tag = "h2", className = "", children, ...rest }) {
 export const H1 = ({ className = "", ...p }) => <Heading as="h1" className={`h1 ${className}`} {...p} />;
 export const H2 = ({ className = "", ...p }) => <Heading as="h2" className={`h2 ${className}`} {...p} />;
 
+/* Icon that assembles from scattered pixel pieces, bottom to top, then loops */
+const COLS = 6, ROWS = 8;
+const TILES = Array.from({ length: COLS * ROWS }, (_, i) => {
+  const r = Math.floor(i / COLS), c = i % COLS;
+  const h = (i * 2654435761) % 1000 / 1000; // stable pseudo-random per tile
+  return { r, c, dx: Math.round((h - 0.5) * 70), dy: 30 + Math.round(((h * 7) % 1) * 50), del: (ROWS - 1 - r) * 90 + Math.round(h * 160) };
+});
+function PixelIcon({ name }) {
+  return (
+    <span className="px" aria-hidden="true">
+      {TILES.map((t, i) => (
+        <i key={i} style={{ clipPath: `inset(${(t.r / ROWS) * 100}% ${(1 - (t.c + 1) / COLS) * 100}% ${(1 - (t.r + 1) / ROWS) * 100}% ${(t.c / COLS) * 100}%)`, "--dx": `${t.dx}px`, "--dy": `${t.dy}px`, animationDelay: `${t.del}ms` }}>
+          <Icon name={name} size={120} stroke={1.1} />
+        </i>
+      ))}
+    </span>
+  );
+}
+
 /* Card media: your image if set, otherwise a soft gradient panel with a matching icon */
 export function Media({ name, label, icon = "bot", tint = 0, ratio = "16/10", className = "" }) {
   const src = IMAGES[name];
@@ -61,8 +80,7 @@ export function Media({ name, label, icon = "bot", tint = 0, ratio = "16/10", cl
   if (src) return <div className={`media ${className}`} style={s}><img src={src.startsWith("/") ? asset(src) : src} alt={label} loading="lazy" /></div>;
   return (
     <div className={`media media--empty tint${tint % 6} ${className}`} style={s} role="img" aria-label={`Image placeholder: ${label}`}>
-      <Icon name={icon} size={72} stroke={1} className="media__ico" />
-      <span className="media__tag">Image slot · {name}</span>
+      <PixelIcon name={icon} />
     </div>
   );
 }
@@ -88,7 +106,6 @@ export function ImageSlot({ name, label, ratio = "16/10", alt = "", className = 
       <div className="img__label">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></svg>
         <b>{label}</b>
-        <span>Image slot · {name}</span>
       </div>
     </div>
   );
